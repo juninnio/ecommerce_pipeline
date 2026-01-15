@@ -1,0 +1,13 @@
+de_project:
+  outputs:
+    dev:
+      account: dbt-account
+      database: ECOM_SALES
+      password: account-password
+      role: ACCOUNTADMIN
+      schema: PUBLIC
+      threads: 4
+      type: snowflake
+      user: account-user
+      warehouse: AIRBYTE_WAREHOUSE
+  target: dev

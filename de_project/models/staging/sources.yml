@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw_sales # This is the alias you use in dbt
+    database: ECOM_SALES
+    schema: AIRBYTE_SCHEMA # Where Airbyte dropped the data
+    tables:
+      - name: raw_ecommerce_sales # The actual table name in Snowflake

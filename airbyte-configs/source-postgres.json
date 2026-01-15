@@ -1,0 +1,25 @@
+{
+  "name": "ps_docker",
+  "workspaceId": "660215b6-8f37-4ccf-abe4-3e73c7cc1ad7",
+  "definitionId": "decd338e-5647-4c0b-adf4-da0e75f5a750",
+  "configuration": {
+    "port": 5432,
+    "host": "host.docker.internal",
+    "schemas": [
+      "public"
+    ],
+    "database": "ecom_db",
+    "password": "******",
+    "ssl_mode": {
+      "mode": "disable"
+    },
+    "username": "airbyte_user",
+    "tunnel_method": {
+      "tunnel_method": "NO_TUNNEL"
+    },
+    "replication_method": {
+      "method": "Xmin"
+    },
+    "entra_service_principal_auth": false
+  }
+}

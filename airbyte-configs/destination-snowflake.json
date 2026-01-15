@@ -1,0 +1,18 @@
+{
+  "name": "Snowflake",
+  "workspaceId": "660215b6-8f37-4ccf-abe4-3e73c7cc1ad7",
+  "definitionId": "424892c4-daac-4491-b35d-c6688ba547ba",
+  "configuration": {
+    "host": "snowflake-host.snowflakecomputing.com",
+    "role": "AIRBYTE_ROLE",
+    "schema": "AIRBYTE_SCHEMA",
+    "database": "ECOM_SALES",
+    "username": "AIRBYTE_USER",
+    "warehouse": "AIRBYTE_WAREHOUSE",
+    "credentials": {
+      "password": "**********",
+      "auth_type": "Username and Password"
+    },
+    "cdc_deletion_mode": "Hard delete"
+  }
+}

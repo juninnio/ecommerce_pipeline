@@ -18,7 +18,7 @@ graph LR
 ✅ **Data Ingestion**: Python script loads CSV to PostgreSQL  
 ✅ **Data Integration**: Airbyte syncs PostgreSQL → Snowflake  
 ✅ **Data Transformation**: dbt transforms raw data into analytics-ready models  
-✅ **Data Quality**: Custom tests ensure data integrity  
+✅ **Data Orchestration**: Airflow schedules and orchestrates the pipeline  
 ✅ **Modern Stack**: Industry-standard tools and best practices  
 
 ## 🚀 **Quick Start**
@@ -47,7 +47,18 @@ python postgres-setup/postgres_migration.py
 3. Create Snowflake destination connection
 4. Set up sync: `raw_ecommerce_sales` table
 
-### **4. dbt Development**
+### **4. Airflow Orchestration**
+The pipeline is orchestrated using Airflow. The DAG `dbt_airbyte_dag` performs the following steps:
+1. **Airbyte Sync**: Triggers Airbyte to sync data from PostgreSQL to Snowflake.
+2. **DBT Transformation**: Runs `dbt run` to transform the data in Snowflake.
+
+To run the pipeline:
+```bash
+cd airflow/
+docker-compose up -d
+```
+
+### **5. dbt Development**
 ```bash
 cd dbt-project/
 dbt deps
@@ -65,7 +76,6 @@ dbt test
 - **`dim_cust`**: Customer dimension with latest attributes (TABLE)  
 - **`dim_products`**: Product dimension with categories (TABLE)
 
-
 ### **Performance Optimization**
 - Views for staging (lightweight, always fresh)
 - Tables for marts (fast queries, pre-computed)
@@ -79,5 +89,4 @@ dbt test
 | **Integration** | Airbyte | ELT pipeline |  
 | **Warehouse** | Snowflake | Cloud data warehouse |
 | **Transform** | dbt | Data modeling & testing |
-| **Orchestration** | dbt Cloud/Airflow | Pipeline scheduling |
-
+| **Orchestration** | Airflow | Pipeline scheduling |
